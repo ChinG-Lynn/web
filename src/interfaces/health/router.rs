@@ -1,14 +1,23 @@
-use axum::{Router, routing::get};
-
-use axum::{Json, http::StatusCode, response::IntoResponse};
+use axum::{routing::get, Json, Router};
+use axum::http::StatusCode;
+use axum::response::IntoResponse;
 use serde::Serialize;
+use utoipa::ToSchema;
 
-#[derive(Serialize)]
+#[derive(Serialize, ToSchema)]
 pub struct HealthResponse {
     pub status: &'static str,
     pub version: &'static str,
 }
 
+#[utoipa::path(
+    get,
+    path = "/health",
+    responses(
+        (status = 200, description = "Service is healthy", body = HealthResponse),
+    ),
+    tag = "health",
+)]
 pub async fn health_handler() -> impl IntoResponse {
     (
         StatusCode::OK,

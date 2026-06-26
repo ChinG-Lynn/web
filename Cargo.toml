@@ -7,12 +7,28 @@ edition = "2024"
 # web
 axum = "0.8.9"
 tokio = { version = "1.52.3", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors"] }
+
+# docs
+utoipa = { version = "5", features = ["axum_extras"] }
 
 # serde
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.150"
 
-thiserror = "2.0.18"
+# auth
+jsonwebtoken = "9"
+argon2 = "0.5"
 
+# utils
+anyhow = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+rand = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+async-trait = "0.1"
+dotenvy = "0.15"
+
+# error and logger
+thiserror = "2.0.18"
 tracing = "0.1.44"
 tracing-subscriber = "0.3.23"
